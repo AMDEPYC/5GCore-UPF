@@ -171,7 +171,7 @@ RUN cd $UPF_HOME/upg-vpp/upf-plugin \
   && make version \
   && mkdir build \
   && cd build \
-  && cmake -DVPP_HOME=${VPP_INSTALL} .. \
+  && cmake -DVER="$(../../build/get-git-version.sh)" -DVPP_HOME=${VPP_INSTALL} .. \
   && make \
   && cp upf_plugin.so ${VPP_INSTALL}/lib/x86_64-linux-gnu/vpp_plugins/
 
