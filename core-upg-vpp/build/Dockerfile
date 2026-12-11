@@ -148,9 +148,9 @@ RUN cd $UPF_HOME/vpp \
 RUN cd $UPF_HOME \
   && git clone https://github.com/travelping/upg-vpp.git \
   && cd upg-vpp \
-  && git checkout tags/v1.13.1 \
+  && git checkout tags/v2.0.0 \
   && for patch in ${UPF_HOME}/patches/upg-vpp/*.patch; do \
-        patch -p1 < $patch; \
+        patch -p1 < $patch || exit 1; \
      done
 
 #RUN cd $UPF_HOME \
@@ -167,7 +167,7 @@ RUN cd $UPF_HOME \
 #  && make -j$(nproc) \
 #  && cp upf_plugin.so ${VPP_INSTALL}/lib/x86_64-linux-gnu/vpp_plugins/
 
-RUN cd $UPF_HOME/upg-vpp \
+RUN cd $UPF_HOME/upg-vpp/upf-plugin \
   && make version \
   && mkdir build \
   && cd build \
