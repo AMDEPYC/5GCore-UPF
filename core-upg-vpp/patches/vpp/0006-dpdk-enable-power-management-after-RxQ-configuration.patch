@@ -17,10 +17,10 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  2 files changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/src/plugins/dpdk/device/common.c b/src/plugins/dpdk/device/common.c
-index b8c6eddd3..734631a91 100644
+index dc6b0c1c9..e01e69d3c 100644
 --- a/src/plugins/dpdk/device/common.c
 +++ b/src/plugins/dpdk/device/common.c
-@@ -247,6 +247,20 @@ retry:
+@@ -241,6 +241,20 @@ retry:
  
        if (rv < 0)
  	dpdk_device_error (xd, "rte_eth_rx_queue_setup", rv);
@@ -42,10 +42,10 @@ index b8c6eddd3..734631a91 100644
  
    if (vec_len (xd->errors))
 diff --git a/src/plugins/dpdk/device/init.c b/src/plugins/dpdk/device/init.c
-index d2cdadd72..0a5ada6ec 100644
+index 843749647..1be4bee9c 100644
 --- a/src/plugins/dpdk/device/init.c
 +++ b/src/plugins/dpdk/device/init.c
-@@ -463,21 +463,6 @@ dpdk_lib_init (dpdk_main_t * dm)
+@@ -477,21 +477,6 @@ dpdk_lib_init (dpdk_main_t * dm)
  	      dpdk_rx_queue_t *rxq = vec_elt_at_index (xd->rx_queues, q);
  	      rxq->queue_index = vnet_hw_if_register_rx_queue (
  		vnm, xd->hw_if_index, q++, vdm->first_worker_thread_index + j);

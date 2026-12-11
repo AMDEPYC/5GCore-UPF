@@ -16,10 +16,10 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/build/external/packages/dpdk.mk b/build/external/packages/dpdk.mk
-index b70cb7b90..496410fcc 100644
+index cecaca0a0..b12ba0d5c 100644
 --- a/build/external/packages/dpdk.mk
 +++ b/build/external/packages/dpdk.mk
-@@ -167,6 +167,7 @@ DPDK_MESON_ARGS = \
+@@ -170,6 +170,7 @@ DPDK_MESON_ARGS = \
  	"-Ddisable_libs=$(DPDK_LIBS_DISABLED)" \
  	-Db_pie=true \
  	-Dmachine=$(DPDK_MACHINE) \

@@ -13,10 +13,10 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  1 file changed, 1 deletion(-)
 
 diff --git a/build/external/packages/dpdk.mk b/build/external/packages/dpdk.mk
-index 9519b2845..b70cb7b90 100644
+index 2c5a90302..cecaca0a0 100644
 --- a/build/external/packages/dpdk.mk
 +++ b/build/external/packages/dpdk.mk
-@@ -97,7 +97,6 @@ DPDK_LIBS_DISABLED := acl,				\
+@@ -99,7 +99,6 @@ DPDK_LIBS_DISABLED := acl,				\
  	node,								\
  	pipeline,							\
  	port,								\
