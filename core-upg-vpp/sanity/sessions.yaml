@@ -46,7 +46,7 @@
         isDestination: true
         ip4: 10.10.10.10
       sdfFilter:
-        flowDescription: 'permit in ip from 0.0.0.0/0  to 10.10.10.10/32'
+        flowDescription: 'permit out ip from 0.0.0.0/0  to 10.10.10.10/32'
     farID: 13
   fars:
   - farID: 13
