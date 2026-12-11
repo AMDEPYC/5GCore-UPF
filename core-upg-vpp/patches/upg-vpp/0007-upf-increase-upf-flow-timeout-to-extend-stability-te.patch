@@ -15,24 +15,48 @@ for extended test scenarios.
 
 Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
 ---
- upf/flowtable.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ upf-plugin/upf/flow/flowtable.h      |  2 +-
+ upf-plugin/upf/flow/flowtable_init.c | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/upf/flowtable.h b/upf/flowtable.h
-index d05f578..d0ae352 100644
---- a/upf/flowtable.h
-+++ b/upf/flowtable.h
-@@ -253,8 +253,8 @@ typedef enum
- #define FLOWTABLE_TIMER_FREQUENCY (32.0)
+diff --git a/upf-plugin/upf/flow/flowtable.h b/upf-plugin/upf/flow/flowtable.h
+index eb8f386..b149fab 100644
+--- a/upf-plugin/upf/flow/flowtable.h
++++ b/upf-plugin/upf/flow/flowtable.h
+@@ -165,7 +165,7 @@ UPF_LLIST_TEMPLATE_DEFINITIONS (session_flows_list, flow_entry_t,
+                                 session_anchor);
  
- /* Timers (in seconds) */
--#define FLOW_TIMER_DEFAULT_LIFETIME (60)
--#define FLOW_TIMER_MAX_LIFETIME     (600)
-+#define FLOW_TIMER_DEFAULT_LIFETIME (3600 * 12)  // u16<65536
-+#define FLOW_TIMER_MAX_LIFETIME     (3600 * 18)
+ #define FLOW_TIMER_MIN_LIFETIME_SEC (3)
+-#define FLOW_TIMER_MAX_LIFETIME_SEC (2000)
++#define FLOW_TIMER_MAX_LIFETIME_SEC (64800)
  
- /* Default max number of flows to expire during one run.
-  * 256 is the max number of packets in a vector, so this is a minimum
+ typedef struct
+ {
+diff --git a/upf-plugin/upf/flow/flowtable_init.c b/upf-plugin/upf/flow/flowtable_init.c
+index 62b4a0b..47d4d7d 100644
+--- a/upf-plugin/upf/flow/flowtable_init.c
++++ b/upf-plugin/upf/flow/flowtable_init.c
+@@ -102,14 +102,14 @@ flowtable_config_fn (vlib_main_t *vm, unformat_input_t *input)
+   flowtable_main_t *fm = &flowtable_main;
+ 
+   fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_TCP_ESTABLISHED] =
+-    300 * TW_CLOCKS_PER_SEC;
++    43200 * TW_CLOCKS_PER_SEC;
+   fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_TCP_OPENING] =
+-    15 * TW_CLOCKS_PER_SEC;
++    43200 * TW_CLOCKS_PER_SEC;
+   fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_TCP_CLOSING] =
+-    7 * TW_CLOCKS_PER_SEC;
+-  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_UDP] = 60 * TW_CLOCKS_PER_SEC;
+-  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_ICMP] = 20 * TW_CLOCKS_PER_SEC;
+-  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_UNKNOWN] = 60 * TW_CLOCKS_PER_SEC;
++    43200 * TW_CLOCKS_PER_SEC;
++  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_UDP] = 43200 * TW_CLOCKS_PER_SEC;
++  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_ICMP] = 43200 * TW_CLOCKS_PER_SEC;
++  fm->timer_lifetime_ticks[FT_TIMEOUT_TYPE_UNKNOWN] = 43200 * TW_CLOCKS_PER_SEC;
+ 
+   fm->max_flows_per_worker = FLOWTABLE_DEFAULT_MAX_FLOWS_PER_WORKER;
+ 
 -- 
 2.43.0
 

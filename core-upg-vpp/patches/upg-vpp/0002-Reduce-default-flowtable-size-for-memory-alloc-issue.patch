@@ -12,22 +12,22 @@ fits within reasonable memory limits.
 
 Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
 ---
- upf/flowtable.h | 2 +-
+ upf-plugin/upf/flow/flowtable.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/upf/flowtable.h b/upf/flowtable.h
-index 123f32f..4bfab6d 100644
---- a/upf/flowtable.h
-+++ b/upf/flowtable.h
-@@ -273,7 +273,7 @@ typedef struct
-   u32 next_check;
- } flowtable_main_per_cpu_t;
+diff --git a/upf-plugin/upf/flow/flowtable.h b/upf-plugin/upf/flow/flowtable.h
+index 8eb321a..eb8f386 100644
+--- a/upf-plugin/upf/flow/flowtable.h
++++ b/upf-plugin/upf/flow/flowtable.h
+@@ -179,7 +179,7 @@ typedef struct
+   u32 current_flows_count;
+ } flowtable_wk_t;
  
--#define FLOWTABLE_DEFAULT_LOG2_SIZE 22
-+#define FLOWTABLE_DEFAULT_LOG2_SIZE 14
+-#define FLOWTABLE_DEFAULT_MAX_FLOWS_PER_WORKER 4000000
++#define FLOWTABLE_DEFAULT_MAX_FLOWS_PER_WORKER 16384
  
  typedef struct
  {
 -- 
-2.34.1
+2.43.0
 

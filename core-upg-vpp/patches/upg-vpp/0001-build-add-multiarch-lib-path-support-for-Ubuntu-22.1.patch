@@ -17,10 +17,10 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  cmake/FindVPP.cmake | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/cmake/FindVPP.cmake b/cmake/FindVPP.cmake
+diff --git a/upf-plugin/cmake/FindVPP.cmake b/upf-plugin/cmake/FindVPP.cmake
 index 7d8d16d..c37bbe7 100644
---- a/cmake/FindVPP.cmake
-+++ b/cmake/FindVPP.cmake
+--- a/upf-plugin/cmake/FindVPP.cmake
++++ b/upf-plugin/cmake/FindVPP.cmake
 @@ -28,42 +28,42 @@ find_path(VPP_INCLUDE_DIR vnet/vnet.h
  find_library(VPP_LIBRARY_MEMORYCLIENT
    NAMES vlibmemoryclient
