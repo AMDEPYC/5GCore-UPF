@@ -6,8 +6,10 @@ Subject: [PATCH] upf: increase upf flow timeout to extend stability test
 This patch increases the default and maximum flow lifetime to
 prevent premature flow expiration during long-run stability tests:
 
-FLOW_TIMER_DEFAULT_LIFETIME increased from 60 seconds to 12 hours
-FLOW_TIMER_MAX_LIFETIME increased from 600 seconds to 18 hours
+All per-protocol flow lifetimes in flowtable_init.c increased to 12 hours
+(43200 seconds)
+FLOW_TIMER_MAX_LIFETIME_SEC increased from 2000 seconds to 18 hours
+(64800 seconds)
 
 The change ensures flows remain active for significantly longer periods,
 reducing churn in the flow table and providing a more stable environment
