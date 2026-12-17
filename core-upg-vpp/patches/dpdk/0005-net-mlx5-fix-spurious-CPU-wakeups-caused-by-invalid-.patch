@@ -18,6 +18,15 @@ This patch skips invalid CQEs in the callback and optimizes power
 efficiency by preventing false wakeups caused by hardware-owned or
 invalid entries.
 
+Ported to DPDK 23.11: hunk regenerated against the 23.11.0 tree (it applied
+with a 2-line offset before).
+
+Deviation from upstream: valid_op was an integer XOR (opcode ^ MLX5_CQE_INVALID)
+combined with match by bitwise AND. Its low bit is set only for even opcodes, so
+for odd CQE opcodes the callback returned 0 (no wakeup) even when the ownership
+check matched. valid_op is now a boolean (opcode != MLX5_CQE_INVALID) and the
+callback returns (match && valid_op) ? -1 : 0.
+
 Fixes: a8f0df6bf98d ("net/mlx5: support power monitoring")
 Cc: akozyrev@nvidia.com
 Cc: stable@dpdk.org
@@ -28,23 +37,19 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/mlx5/mlx5_rx.c b/drivers/net/mlx5/mlx5_rx.c
-index bb3ccc36e5..dab07c1713 100644
 --- a/drivers/net/mlx5/mlx5_rx.c
 +++ b/drivers/net/mlx5/mlx5_rx.c
-@@ -286,8 +286,12 @@ mlx5_monitor_callback(const uint64_t value,
+@@ -288,8 +288,12 @@
  {
  	const uint64_t m = opaque[CLB_MSK_IDX];
  	const uint64_t v = opaque[CLB_VAL_IDX];
 +	const uint64_t match = ((value & m) == v);
 +	const uint64_t opcode = MLX5_CQE_OPCODE(value);
-+	const uint64_t valid_op = (opcode ^ MLX5_CQE_INVALID);
++	const uint64_t valid_op = (opcode != MLX5_CQE_INVALID);
  
 -	return (value & m) == v ? -1 : 0;
 +	/* ownership bit is not valid for invalid opcode; CQE is HW owned */
-+	return -(match & valid_op);
++	return (match && valid_op) ? -1 : 0;
  }
  
  int mlx5_get_monitor_addr(void *rx_queue, struct rte_power_monitor_cond *pmc)
--- 
-2.34.1
-

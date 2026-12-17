@@ -16,12 +16,12 @@ Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
  1 file changed, 5 insertions(+)
 
 diff --git a/src/plugins/dpdk/device/init.c b/src/plugins/dpdk/device/init.c
-index 23a26a415..34e8c2fc6 100644
+index 789add583..85b540f2a 100644
 --- a/src/plugins/dpdk/device/init.c
 +++ b/src/plugins/dpdk/device/init.c
-@@ -659,6 +659,11 @@ dpdk_bind_devices_to_uio (dpdk_config_main_t * conf)
+@@ -693,6 +693,11 @@ dpdk_bind_devices_to_uio (dpdk_config_main_t * conf)
        {
-         continue;
+ 	continue;
        }
 +    /* Mellanox CX7 */
 +    else if (d->vendor_id == 0x15b3 && d->device_id == 0x1021)

@@ -16,13 +16,13 @@ Using consistent capitalization ensures correct variable naming
 
 Signed-off-by: Sivaprasad Tummala <sivaprasad.tummala@amd.com>
 ---
- cmake/FindVPP.cmake | 2 +-
+ upf-plugin/cmake/FindVPP.cmake | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/cmake/FindVPP.cmake b/cmake/FindVPP.cmake
+diff --git a/upf-plugin/cmake/FindVPP.cmake b/upf-plugin/cmake/FindVPP.cmake
 index 7d8d16d..a65e163 100644
---- a/cmake/FindVPP.cmake
-+++ b/cmake/FindVPP.cmake
+--- a/upf-plugin/cmake/FindVPP.cmake
++++ b/upf-plugin/cmake/FindVPP.cmake
 @@ -71,4 +71,4 @@ set(VPP_LIBRARIES ${VPP_LIBRARY_MEMORYCLIENT} ${VPP_LIBRARY_SVM} ${VPP_LIBRARY_I
  set(VPP_INCLUDE_DIRS ${VPP_INCLUDE_DIR} ${VPP_INCLUDE_DIR}/vpp_plugins)
  
@@ -30,5 +30,5 @@ index 7d8d16d..a65e163 100644
 -find_package_handle_standard_args(Vpp DEFAULT_MSG VPP_LIBRARIES VPP_INCLUDE_DIRS)
 +find_package_handle_standard_args(VPP DEFAULT_MSG VPP_LIBRARIES VPP_INCLUDE_DIRS)
 -- 
-2.34.1
+2.43.0
 

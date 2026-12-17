@@ -94,7 +94,7 @@ for i in range(num_sessions):
                         "ip4": ue_ip
                     },
                     "sdfFilter": {
-                        "flowDescription": f"permit in ip from 0.0.0.0/0 to {ue_ip}/32"
+                        "flowDescription": f"permit out ip from 0.0.0.0/0 to {ue_ip}/32"
                     }
                 },
                 "farID": far_dl_id,

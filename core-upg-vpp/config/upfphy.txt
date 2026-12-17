@@ -37,4 +37,4 @@ upf nwi name sgi vrf 1
 
 upf specification release 16
 
-upf gtpu endpoint ip 192.168.72.201 nwi sgi teid 0x000004d2/1
+upf gtpu endpoint ip 192.168.72.201 nwi access teid 0x000004d2/1

@@ -53,24 +53,38 @@ COPY scripts $UPF_HOME/scripts
 
 RUN apt-get update && apt-get install -y git
 ENV GIT_REPO=https://github.com/FDio/vpp.git
-ENV GIT_TAG=stable/2210
+# VPP base: FDio stable/2402 commit used by travelping/fpp-vpp 36639c3
+ENV GIT_COMMIT=80e9503819a64f8360bb9b055660089ba67957f6
 
 RUN cd ${UPF_HOME} \
   && git clone ${GIT_REPO} \
   && cd vpp \
-  && git checkout ${GIT_TAG}
+  && git checkout ${GIT_COMMIT}
+
+# Downstream base: apply travelping/fpp-vpp vpp-patches at the commit UPG v2.0.0
+# pins, the same way fpp-vpp build/update-vpp.sh does (git am, no --3way)
+ENV FPP_REPO=https://github.com/travelping/fpp-vpp.git
+ENV FPP_COMMIT=36639c3e602c92f64fd5da4c1c620e0f0fdeb2d9
+
+RUN cd ${UPF_HOME} \
+  && git clone ${FPP_REPO} fpp-vpp \
+  && cd fpp-vpp \
+  && git checkout ${FPP_COMMIT} \
+  && cd $UPF_HOME/vpp \
+  && git -c user.name="Docker Builder" -c user.email="builder@example.com" \
+       am ${UPF_HOME}/fpp-vpp/vpp-patches/*.patch
 
 # Apply DPDK patches (external packages)
 RUN cd $UPF_HOME/vpp \
-  && mkdir -p build/external/patches/dpdk_22.07 \
+  && mkdir -p build/external/patches/dpdk_23.11 \
   && for patch in ${UPF_HOME}/patches/dpdk/*.patch; do \
-        cp $patch build/external/patches/dpdk_22.07; \
+        cp $patch build/external/patches/dpdk_23.11; \
      done
 
 # Apply VPP patches
 RUN cd $UPF_HOME/vpp \
   && for patch in ${UPF_HOME}/patches/vpp/*.patch; do \
-        patch -p1 < $patch; \
+        patch -p1 < $patch || exit 1; \
      done
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -134,9 +148,9 @@ RUN cd $UPF_HOME/vpp \
 RUN cd $UPF_HOME \
   && git clone https://github.com/travelping/upg-vpp.git \
   && cd upg-vpp \
-  && git checkout tags/v1.13.1 \
+  && git checkout tags/v2.0.0 \
   && for patch in ${UPF_HOME}/patches/upg-vpp/*.patch; do \
-        patch -p1 < $patch; \
+        patch -p1 < $patch || exit 1; \
      done
 
 #RUN cd $UPF_HOME \
@@ -153,11 +167,11 @@ RUN cd $UPF_HOME \
 #  && make -j$(nproc) \
 #  && cp upf_plugin.so ${VPP_INSTALL}/lib/x86_64-linux-gnu/vpp_plugins/
 
-RUN cd $UPF_HOME/upg-vpp \
+RUN cd $UPF_HOME/upg-vpp/upf-plugin \
   && make version \
   && mkdir build \
   && cd build \
-  && cmake -DVPP_HOME=${VPP_INSTALL} .. \
+  && cmake -DCMAKE_C_COMPILER=clang -DVER="$(../../build/get-git-version.sh)" -DVPP_HOME=${VPP_INSTALL} .. \
   && make \
   && cp upf_plugin.so ${VPP_INSTALL}/lib/x86_64-linux-gnu/vpp_plugins/
 
